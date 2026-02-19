@@ -39,6 +39,7 @@ from bris_adapt.orography import api_key, download
 @click.option("--lam-resolution", type=int, default=10, show_default=True)
 @click.option("--global-resolution", type=int, default=7, show_default=True)
 @click.option("--margin-radius-km", type=int, default=6, show_default=True)
+@click.option("--use-base-graph-config", type=bool, default=False, show_default=True, is_flag=True)
 @click.option(
     "--orography-file",
     type=click.Path(exists=True),
@@ -62,6 +63,7 @@ def move_domain(
     lam_resolution: int,
     global_resolution: int,
     margin_radius_km: int,
+    use_base_graph_config: bool,
     orography_file: str | None,
     save_graph_to: str | None,
     src: str,
@@ -88,11 +90,13 @@ def move_domain(
         global_resolution=global_resolution,
         margin_radius_km=margin_radius_km,
     )
+
     graph.run(
         original_checkpoint=src,
         new_checkpoint=dest,
         orography_stream=orography_stream,
         graph_config=graph_config,
+        use_base_graph_config=use_base_graph_config,
         save_graph_to=save_graph_to,
     )
 

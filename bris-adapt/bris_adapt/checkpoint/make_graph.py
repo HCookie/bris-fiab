@@ -18,7 +18,7 @@ edge_attrs = {
 def combine_nodes(latitudes, longitudes, global_lats, global_lons):
     import numpy as np
     import torch
-    from anemoi.datasets.grids import cutout_mask
+    from anemoi.transform.spatial import cutout_mask
 
     _mask = cutout_mask(latitudes, longitudes, global_lats, global_lons)
     lats = np.concatenate([latitudes, global_lats[_mask]])
@@ -36,11 +36,14 @@ def build_stretched_graph(
     lam_resolution: int,
     global_resolution: int,
     margin_radius_km: int,
+    base_graph_config: dict | None = None,
 ):
     import numpy as np
     import torch
     from anemoi.graphs.edges import KNNEdges, MultiScaleEdges
     from anemoi.graphs.nodes import LatLonNodes, StretchedTriNodes
+    from anemoi.graphs.create import GraphCreator
+    from anemoi.utils.config import DotDict
     from anemoi.utils.grids import grids
     from torch_geometric.data import HeteroData
 
@@ -61,8 +64,9 @@ def build_stretched_graph(
     graph["data"]["global/cutout_mask"] = _mask
     graph["data"]["lam_0/cutout_mask"] = torch.tensor([True] * len(latitudes))
 
-    # All of the following can easily be moved to a configuration file and substituted by:
-    # graph = GraphCreator("recipe_forecast_in_a_box.yaml").update_graph(graph)
+    if base_graph_config is not None:
+        return GraphCreator(DotDict(base_graph_config)).update_graph(graph)
+
     hidden = StretchedTriNodes(
         lam_resolution=lam_resolution,
         global_resolution=global_resolution,
