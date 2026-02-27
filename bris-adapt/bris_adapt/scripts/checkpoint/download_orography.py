@@ -28,7 +28,7 @@ from bris_adapt.orography.api_key import find_api_key_file, read_api_key
 )
 @click.option(
     "--dem-type",
-    type=click.Choice(["SRTMGL3", "SRTMGL1", "AW3D30", "TDM1", "COP30"]),
+    # type=click.Choice(["SRTMGL3", "SRTMGL1", "AW3D30", "TDM1", "COP30"]),
     default="SRTMGL3",
     show_default=True,
     help="Type of DEM to download",

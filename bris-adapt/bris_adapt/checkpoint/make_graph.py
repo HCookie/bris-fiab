@@ -65,6 +65,7 @@ def build_stretched_graph(
     graph["data"]["lam_0/cutout_mask"] = torch.tensor([True] * len(latitudes))
 
     if base_graph_config is not None:
+        print("Using base graph config")
         return GraphCreator(DotDict(base_graph_config)).update_graph(graph)
 
     hidden = StretchedTriNodes(
@@ -82,7 +83,7 @@ def build_stretched_graph(
         x_hops=1,
         scale_resolutions=list(range(1, lam_resolution + 1)),
     )
-    dec = KNNEdges("hidden", "data", num_nearest_neighbours=1)
+    dec = KNNEdges("hidden", "data", num_nearest_neighbours=3)
 
     graph = hidden.update_graph(graph)
 
