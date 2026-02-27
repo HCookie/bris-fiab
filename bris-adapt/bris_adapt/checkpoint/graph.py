@@ -25,6 +25,7 @@ def run(
     new_checkpoint: str,
     graph_config: GraphConfig,
     orography_stream: BufferedIOBase | None,
+    use_base_graph_config: bool = False,
     save_graph_to: str = "",
 ):
     lat, lon, model_elevation = get_model_elevation_mars_grid(
@@ -35,6 +36,14 @@ def run(
     if orography_stream is not None:
         correct_elevation = _get_topography_on_grid(orography_stream, lat, lon)
 
+    print("Building graph")
+    base_graph_config = None
+
+    if use_base_graph_config:
+        from anemoi.utils.checkpoints import load_metadata
+        base_graph_config = load_metadata(original_checkpoint)['config']['graph']
+        base_graph_config['nodes'].pop('data')
+
     graph = build_stretched_graph(
         lat.flatten(),
         lon.flatten(),
@@ -42,6 +51,7 @@ def run(
         lam_resolution=graph_config.lam_resolution,
         global_resolution=graph_config.global_resolution,
         margin_radius_km=graph_config.margin_radius_km,
+        base_graph_config=base_graph_config,
     )
 
     if save_graph_to:

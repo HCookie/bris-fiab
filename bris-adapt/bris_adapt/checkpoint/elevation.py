@@ -20,7 +20,7 @@ def get_model_elevation_mars_grid(
             "AREA": area,
             "GRID": f"{grid}/{grid}",
             "param": "z",
-            "date": -34,
+            "date": -2,
             "stream": "oper",
             "type": "an",
             "levtype": "sfc",

@@ -10,7 +10,7 @@ packages = [
 
 [tool.uv.sources]
 anemoi-datasets = { git = "https://github.com/metno/anemoi-datasets.git", rev = "feature/trimedge" }
-anemoi-models = { git = "https://github.com/ecmwf/anemoi-core.git", subdirectory = "models", rev = "652507dca5f296ee3efa6e77b07725c21ba6137f" }
+#anemoi-models = { git = "https://github.com/ecmwf/anemoi-core.git", subdirectory = "models", rev = "652507dca5f296ee3efa6e77b07725c21ba6137f" }
 
 [project]
 name = "bris-adapt"
@@ -28,7 +28,7 @@ dependencies = [
     "anemoi-datasets",
     "anemoi-graphs",
     "anemoi-inference==0.8.2",
-    "anemoi-models",
+    #"anemoi-models",
     "metpy>=1.7.1",
     "anemoi-transform",
     "anemoi-utils[provenance]",
